@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Portfolio of Dipak, a computing student building a career in cybersecurity.">
-<meta name="theme-color" content="#030a05">
+<meta name="theme-color" content="#0e0e0e">
 <title>Dipak | Portfolio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23114a1f'/%3E%3Cpath d='M3 4l4 4-4 4M8 12h5' fill='none' stroke='%23eaf0fb' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23262626'/%3E%3Cpath d='M3 4l4 4-4 4M8 12h5' fill='none' stroke='%23eaf0fb' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 <header class="top"><div class="wrap"><a class="logo" href="#top">Dipak</a>
-<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#code">Code</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav></div></header>
+<nav aria-label="Sections"><a href="#code">Code</a><a href="#contact">Contact</a></nav></div></header>
 <main>
 <section id="top" class="hero" aria-label="Introduction">
   <span class="ghost" aria-hidden="true">DIPAK</span>
-  <img class="portrait" src="portrait.jpg" width="1000" height="1000" alt="Illustrated portrait of Dipak in a black hoodie at a laptop, with a green world map behind">
+  <img class="portrait" src="dipak.jpg" width="900" height="900" alt="Dipak at night in a black jacket and white shirt, looking down to one side">
   <div class="wrap">
     <div class="intro">
       <h1>Computing student <span>building a career in cybersecurity.</span></h1>
       <p>I learn how systems work, how they break, and how to protect them.</p>
-      <div class="btns"><a class="btn solid" href="#projects">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+      <div class="btns"><a class="btn solid" href="#code">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
     </div>
     <div class="term js">
       <div class="bar"><span>guest@dipaknp.me</span><span>guest shell</span></div>
@@ -34,19 +34,9 @@
 <section id="about" class="facts" aria-label="About"><dl class="wrap">
   <div><dt>Studying</dt><dd>BSc (Hons) Computing Systems</dd><dd class="dim">In progress</dd></div>
   <div><dt>Certified</dt><dd>Google Cybersecurity Professional Certificate</dd><dd class="dim">Completed</dd></div>
-  <div><dt>Launched</dt><dd>This portfolio</dd><dd class="dim">2026</dd></div>
-  <div><dt>Learning</dt><dd>Programming, networking and security</dd><dd class="dim">One project at a time</dd></div>
+  <div><dt>Learning</dt><dd>Programming, networking and security</dd></div>
+  <div><dt>Working with</dt><dd>Python, JavaScript, HTML and CSS, Git and GitHub, Linux</dd></div>
 </dl></section>
-
-<section id="projects" class="wrap" aria-label="Projects">
-  <h2>Things I have built</h2>
-  <ul class="proj">
-    <li><h3><a href="#lab">Playground</a></h3><p>A Caesar cipher and Cyber Run, an endless cybersecurity runner with levels and a protective shield.</p><span class="stack">JavaScript, Canvas</span></li>
-    <li><h3><a href="https://github.com/Shhunya/Shhunya.github.io">This website</a></h3><p>My portfolio, built with HTML, CSS and JavaScript and hosted free on GitHub Pages.</p><span class="stack">HTML, CSS, JavaScript</span></li>
-    <li class="next"><h3>Next project</h3><p>Something new is in the works. Check back soon.</p><span class="stack">Coming soon</span></li>
-  </ul>
-  <p class="skills"><span class="dim">Working with</span> Python, HTML and CSS, JavaScript, Git and GitHub, Cybersecurity, Networking, Linux, Problem solving</p>
-</section>
 
 <section id="code" class="wrap" aria-label="Code">
   <h2>Offence and defence, in code</h2>
@@ -84,44 +74,18 @@ def find_attackers(log_lines):
   </div>
 </section>
 
-<section id="lab" class="wrap" aria-label="Playground">
-  <h2>Two things to play with</h2>
-  <h3 class="tool">Caesar cipher</h3>
-  <div class="caesar">
-    <div>
-      <label for="cin">Your text</label>
-      <textarea id="cin" rows="3">Attack at dawn</textarea>
-      <div class="row">
-        <div><label for="csh">Shift</label><input id="csh" type="number" value="3" min="1" max="25"></div>
-        <div class="seg" role="group" aria-label="Mode"><button type="button" aria-pressed="true" data-m="1">Encrypt</button><button type="button" aria-pressed="false" data-m="-1">Decrypt</button></div>
-      </div>
-      <span class="label">Result</span>
-      <output id="cout" for="cin csh"></output>
-      <p class="dim">Only 25 shifts exist, so anyone can crack this in seconds. Never use it to protect real data.</p>
-    </div>
-    <div class="js">
-      <span class="label" id="bf-l">Every shift, tried on the ciphertext</span>
-      <ol id="brute" aria-labelledby="bf-l" tabindex="0"></ol>
-    </div>
-  </div>
-  <h3 class="tool">Cyber Run</h3>
-  <div class="game">
-    <div class="seg" id="cr-lv" role="group" aria-label="Choose a level"><button type="button" aria-pressed="true">Rookie</button><button type="button" aria-pressed="false">Analyst</button><button type="button" aria-pressed="false">Hacker</button><button type="button" aria-pressed="false">Elite</button></div>
-    <p id="cr-info" class="dim">Slow start and wide gaps. A good place to learn the jumps.</p>
-    <p class="stats"><span>Score <b id="cr-s">0</b></span><span>Best <b id="cr-b">0</b></span><span>Level <b id="cr-l">Rookie</b></span><span>Shield <b id="cr-sh">Off</b></span></p>
-    <canvas id="cr" width="720" height="240" role="img" aria-label="Cyber Run game: jump over viruses and firewalls"></canvas>
-    <div class="row"><button type="button" id="cr-start">Play</button><button type="button" id="cr-jump">Jump</button></div>
-    <p class="dim">Jump over viruses, firewalls and ransomware locks. Grab the shield for 5 seconds of protection: anything you hit is destroyed for bonus points. Space, W or the up arrow to jump, P to pause. On a phone, tap the game or the Jump button.</p>
-  </div>
-</section>
-
 <section id="contact" class="wrap" aria-label="Contact">
-  <div><h2>Find me here</h2>
+  <div><h2>Let’s talk</h2>
   <ul class="links"><li><a href="https://tryhackme.com/p/eliterudra"><span>TryHackMe</span><span>eliterudra</span></a></li><li><a href="https://github.com/shhunya"><span>GitHub</span><span>shhunya</span></a></li></ul></div>
+  <div class="mail">
+    <span class="label">Email</span>
+    <a class="addr" id="addr" href="mailto:contact@dipaknp.me">contact@dipaknp.me</a>
+    <div class="btns"><a class="btn solid" href="mailto:contact@dipaknp.me">Write an email</a><button type="button" class="js" id="copy">Copy address</button></div>
+    <p id="fs" role="status"></p>
+  </div>
 </section>
 </main>
-<footer class="wrap"><span>© 2026 Dipak. Built with GitHub Pages.</span><span><a href="https://tryhackme.com/p/eliterudra">TryHackMe</a><a href="https://github.com/shhunya">GitHub</a></span></footer>
-<script src="game.js" defer></script>
-<script src="site.js" defer></script>
+<footer class="wrap"><span>© 2026 Dipak</span><span><a href="https://tryhackme.com/p/eliterudra">TryHackMe</a><a href="https://github.com/shhunya">GitHub</a></span></footer>
+<script src="site.js?v=6" defer></script>
 </body>
 </html>

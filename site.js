@@ -50,29 +50,16 @@
   }
   $("log").oninput = drawHits; drawHits();
 
-  /* caesar */
-  var mode = 1;
-  function caesar(s, k) {
-    k = ((k % 26) + 26) % 26;
-    return s.replace(/[a-z]/gi, function (c) { var b = c <= "Z" ? 65 : 97; return String.fromCharCode((c.charCodeAt(0) - b + k) % 26 + b); });
-  }
-  function runCaesar() {
-    var k = parseInt($("csh").value, 10) || 0, text = $("cin").value, res = caesar(text, mode * k), ct = mode === 1 ? res : text;
-    $("cout").textContent = res;
-    $("brute").textContent = "";
-    for (var n = 1; n < 26; n++) {
-      var li = document.createElement("li");
-      li.textContent = (n < 10 ? " " : "") + n + "  " + caesar(ct, -n).replace(/\s+/g, " ");
-      if (n === ((k % 26) + 26) % 26) { li.className = "hit"; }
-      $("brute").appendChild(li);
-    }
-  }
-  $("cin").oninput = $("csh").oninput = runCaesar;
-  var modes = all("[data-m]");
-  modes.forEach(function (b) {
-    b.onclick = function () { mode = +b.dataset.m; modes.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); runCaesar(); };
-  });
-  runCaesar();
+  /* copy the email address, for people without a mail app */
+  $("copy").onclick = function () {
+    var a = $("addr"), done = function () { $("fs").textContent = "Address copied."; };
+    var manual = function () {
+      var r = document.createRange(); r.selectNodeContents(a);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      $("fs").textContent = "Couldn't copy it for you. The address is selected, so copy it from there.";
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(a.textContent).then(done, manual); } else { manual(); }
+  };
 
   /* shell */
   var tout = $("tout"), shi = $("shi"), hist = [], hi = 0, keysOn = true;
@@ -87,13 +74,13 @@
   function close() { tout.textContent = ""; }
   function go(id) { shi.blur(); $(id).scrollIntoView(); history.replaceState(null, "", "#" + id); }
   function pageText(id) {
-    return all("h1,h3,p,li,dt,dd", $(id)).filter(function (el) { return !el.closest("form,.game,#brute,#detect,.term") && !(el.tagName === "LI" && el.querySelector("h3")); })
+    return all("h1,h3,p,li,dt,dd", $(id)).filter(function (el) { return !el.closest("form,#detect,.term") && !(el.tagName === "LI" && el.querySelector("h3")); })
       .map(function (el) { return el.textContent.replace(/\s+/g, " ").trim(); }).filter(Boolean).join("\n");
   }
 
   var cmds = {
     help: function () {
-      print("ls  list sections and files\ncd <section>  jump to a section\ncat <name>  print a section or script\ncaesar <shift> <text>  encrypt\ncrack <text>  try all 25 shifts\ndetect  run the brute-force detector\nkeys on|off  shortcuts: 0-5, /, ?\nclear  clear this window");
+      print("ls  list sections and files\ncd <section>  jump to a section\ncat <name>  print a section or script\ndetect  run the brute-force detector\nkeys on|off  shortcuts: 0-3, /, ?\nclear  clear this window");
     },
     ls: function () { print(names.slice(1).map(function (n) { return n + "/"; }).concat(Object.keys(sources)).join("  ")); },
     cd: function (a) {
@@ -105,20 +92,11 @@
       var n = a.replace(/\/$/, "");
       if (!a) { print("usage: cat <name>"); }
       else if (Object.prototype.hasOwnProperty.call(sources, n)) { print(sources[n]); }
-      else if (/^(projects\/)?next-project$/.test(n)) { print("cat: " + a + ": Permission denied", "err"); }
       else if (names.indexOf(n) > -1) { print(pageText(n) || "See the page: cd " + n); }
       else { print("cat: " + a + ": No such file or directory", "err"); }
     },
     man: function (a) { if (!a || a === "dipak") { go("top"); } else { print("No manual entry for " + a, "err"); } },
     whoami: function () { print("guest"); },
-    caesar: function (a) {
-      var m = a.match(/^(-?\d+)\s+([\s\S]+)$/);
-      print(m ? caesar(m[2], +m[1]) : "usage: caesar <shift> <text>");
-    },
-    crack: function (a) {
-      if (!a) { print("usage: crack <text>"); return; }
-      var o = []; for (var n = 1; n < 26; n++) { o.push((n < 10 ? " " : "") + n + "  " + caesar(a, -n)); } print(o.join("\n"));
-    },
     detect: function () { print(detect()); },
     keys: function (a) {
       if (a === "on" || a === "off") { keysOn = a === "on"; try { localStorage.setItem("keys", a); } catch (e) {} }
@@ -149,10 +127,10 @@
   };
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && e.target === shi) { shi.blur(); return; }
-    if (!keysOn || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || window.gameRunning()) { return; }
+    if (!keysOn || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { return; }
     if (e.key === "/") { e.preventDefault(); shi.focus(); }
     else if (e.key === "?") { shi.focus(); e.preventDefault(); exec("help"); }
-    else if (/^[0-5]$/.test(e.key)) { go(names[+e.key]); }
+    else if (/^[0-3]$/.test(e.key)) { go(names[+e.key]); }
   });
 
   /* mark the current section in the nav */
